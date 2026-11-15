@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Happy Birthday My Love Happy!</title>
+    <title>Happy Birthday My Love Noval!</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap"
         rel="stylesheet">
@@ -13,7 +13,7 @@
 
 <body>
     <audio id="bg-music" loop>
-        <source src="audio/Pamungkas - Happy Birthday To You (Official Lyrics Video).mp3" type="audio/mpeg">
+        <source src="audio/LANY - you! (Lyrics).mp3" type="audio/mpeg">
     </audio>
 
     <div id="music-popup" class="music-popup">
@@ -21,10 +21,9 @@
         <img src="img/5.jpeg" alt="Album Cover" class="album-cover">
         <div class="music-info">
             <div class="song-title-marquee">
-                <span class="song-title-text">Happy Birthday To You &nbsp;&nbsp;&nbsp;&nbsp;Happy Birthday To
-                    You&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                <span class="song-title-text">You &nbsp;&nbsp;&nbsp;&nbsp;You&nbsp;&nbsp;&nbsp;&nbsp;</span>
             </div>
-            <p class="artist-name">Pamungkas</p>
+            <p class="artist-name">LANY</p>
         </div>
         <button id="play-pause-btn" class="play-pause-btn" onclick="toggleMusic()">
             <!-- SVG Pause Icon -->
@@ -76,8 +75,8 @@
     <div id="pin-screen" style="display: none;">
         <div class="pin-container glass-panel">
             <h2>Enter PIN</h2>
-            <p style="margin-bottom: 2px;">passwordnya tanggal + bulan hari bahagiamu yaa.</p>
-            <p style="margin-top: 0;">(Gamungkin lupa dong?)</p>
+            <p style="margin-bottom: 2px;">passwordnya tanggal + bulan jadian kita yaa.</p>
+            <p style="margin-top: 0;">(gamungkin lupa dong)</p>
             <input type="password" id="pin-input" maxlength="4" placeholder="****" inputmode="numeric" pattern="[0-9]*">
         </div>
     </div>
@@ -105,7 +104,7 @@
             <h1 class="aesthetic-font fade-in-text">Happy Birthday,<br>My Everything</h1>
             <p class="aesthetic-font fade-in-text"
                 style="font-size: 1.3rem; color: #1a3e5c; margin-top: -5px; margin-bottom: 10px; letter-spacing: 2px;">-
-                Happy -</p>
+                Noval -</p>
             <img src="img/foto-pacar.png" alt="Foto Pacar" class="birthday-photo fade-in-text">
             <p class="typing-text">selamat bertambah usia, cintaku. hari ini adalah tentang kamu, tentang semua kerja
                 kerasmu, tawa kamu, dan semua hal hebat yang sudah kamu lewati sampai detik ini.</p>
@@ -131,10 +130,10 @@
 
             <p class="fade-in-text">aku juga berharap, ke depannya kamu selalu dikelilingi orang-orang baik yang bisa
                 bikin hari-harimu terasa lebih ringan. semoga saat lelah, selalu ada hal kecil yang bisa mengembalikan
-                semangatmu, dan saat bahagia, ada banyak cerita yang bisa kamu bagi. Kalau suatu saat kita masih sering
-                bertukar cerita dan saling menemani di sela-sela kesibukan masing-masing, menurutku itu sudah cukup
-                menyenangkan. pada akhirnya, aku cuma berharap kamu selalu baik-baik saja dan menemukan banyak hal yang
-                bisa membuatmu bahagia.</p>
+                semangatmu, dan saat bahagia, ada banyak cerita yang bisa kamu bagi ke aku. Kalau suatu saat kita masih
+                sering bertukar cerita dan saling menemani di sela-sela kesibukan masing-masing dan dengan jarak yang
+                sementara menguji kita, menurutku itu sudah cukup menyenangkan. pada akhirnya, aku cuma berharap kamu
+                selalu baik-baik saja dan menemukan banyak hal yang bisa membuatmu bahagia.</p>
         </section>
 
         <section class="slide photo-panel show-on-scroll">
@@ -143,21 +142,32 @@
                 <span style="font-size: 2em; display: block;">The little things</span>
                 <span
                     style="font-size: 1.2em; display: block; opacity: 0.95; transform: translateX(40px); color: #0c2d47; text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.8); font-weight: 600;">i
-                    know about
-                    you</span>
+                    know about you</span>
             </h2>
 
             <div class="solar-system">
                 <div class="orbit-track">
 
-                    <div class="planet-card item1" data-caption="Gokskin">
-                        <img src="img/favorite-food.webp" alt="Food">
+                    <div class="planet-card item1" data-caption="Ayam Geprek">
+                        <img src="img/favorite-food.jpg" alt="Food">
                         <p class="planet-caption">Your favorite food</p>
                     </div>
 
-                    <div class="planet-card item2" data-caption="Matcha Cheese - Es Teh Indonesia">
+                    <div class="planet-card item2" data-caption="Matcha">
                         <img src="img/favorite-drink.jpg" alt="Drink">
                         <p class="planet-caption">Your favorite drink</p>
+                    </div>
+
+                    <div class="planet-card item3"
+                        data-embed="https://open.spotify.com/embed/track/0fpv8aNzuhHfD3Nssc3mwT?utm_source=generator&si=4131371ec579473c"
+                        data-caption="Argata - Romi Jahat, Nully">
+                        <img src="img/favorite-song.jpg" alt="Song">
+                        <p class="planet-caption">Your favorite song</p>
+                    </div>
+
+                    <div class="planet-card item4" data-caption="Nova Ameliaa">
+                        <img src="img/favorite-person.jpeg" alt="Person">
+                        <p class="planet-caption">Your favorite person</p>
                     </div>
 
                 </div>
@@ -185,12 +195,20 @@
                     <img src="img/3.jpeg" alt="Kenangan 3">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
-                <div class="scratch-card card-landscape">
+                <div class="scratch-card">
                     <img src="img/4.jpeg" alt="Kenangan 4">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
-                <div class="scratch-card card-landscape">
+                <div class="scratch-card">
                     <img src="img/5.jpeg" alt="Kenangan 5">
+                    <canvas class="scratch-canvas"></canvas>
+                </div>
+                <div class="scratch-card">
+                    <img src="img/6.jpeg" alt="Kenangan 6">
+                    <canvas class="scratch-canvas"></canvas>
+                </div>
+                <div class="scratch-card">
+                    <img src="img/7.jpeg" alt="Kenangan 7">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
             </div>
@@ -199,6 +217,21 @@
                 <div class="gallery-slider-track">
                     <div id="gallery-slider-thumb" class="gallery-slider-thumb"></div>
                 </div>
+            </div>
+        </section>
+
+        <section class="slide photo-panel video-panel show-on-scroll">
+            <div class="video-memory-card">
+                <div class="video-frame">
+                    <video id="memory-video" class="memory-video" controls playsinline muted preload="metadata">
+                        <source src="video/1.mp4#t=0.001" type="video/mp4">
+                        Browser kamu tidak mendukung pemutaran video.
+                    </video>
+                </div>
+                <p class="video-caption">
+                    Just a little clip of me singing along, making silly faces, and smiling into the camera—a small
+                    reminder that whenever things get tiring, I'll always want to stay right beside you. 🤍
+                </p>
             </div>
         </section>
 
@@ -218,7 +251,7 @@
                 </div>
                 <div class="polaroid">
                     <img src="img/Mine.jpeg" alt="Foto Pribadi 4">
-                    <p class="caption">Beautiful</p>
+                    <p class="caption">Handsome</p>
                 </div>
             </div>
         </section>
@@ -227,21 +260,39 @@
             <h1 class="aesthetic-font">You Are My Universe</h1>
 
             <p class="typing-text" style="margin-top: 25px; margin-bottom: 15px;">
-                Setiap detik bersamamu adalah kebahagiaan yang tidak akan pernah aku tukar dengan apa pun. Terima kasih
-                sudah bertahan, bertumbuh, dan selalu bersinar bersamaku sejauh ini.
+                Terimakasih yaa sudah jadi bagian di hidup aku, sudah jadi bagian di hari hari ku selama inii. Dari
+                awal yang mungkin canggung, mulai dari chat yang kadang aneh wkwk, bercanda bareng, sampe jadi
+                sering cerita, dan rasanya menyenangkan bisa mengenalmuu sejauh inii. Ngga semua momen harus jadi
+                sesuatu yang besar, kadang ngobrol sebentar atau dengerin cerita kamu aja udah cukup bikin hari terasa
+                beda. Semoga nanti kita masih sering ngobrol, masih bisa saling cerita, dan tetap nyaman satu sama lain
+                seperti sekarang. Pokoknya, semoga kamu selalu baik-baik aja. Dan kalau suatu saat nanti banyak hal
+                berubah, semoga kita tetap jadi dua orang yang masih bisa saling nyapa dan cerita seperti biasa.
             </p>
 
             <p class="typing-text" style="margin-bottom: 40px;">
-                Di hari spesialmu ini, aku hanya ingin kamu tahu bahwa kamu sangat amat berharga. Tetaplah menjadi
-                dirimu yang hangat dan luar biasa. Aku akan selalu ada di sini, mendukung dan mencintaimu dalam setiap
-                fase hidupmu. Selamat bertambah usia, satu-satunya duniaku. 🤍
+                Di hari spesial kamu ini, aku cuma mau bilang, semoga kamu selalu tahu kalau kamu itu berharga dan
+                layak dapetin banyak hal baik. Tetap jadi diri kamu sendiri, yang kadang nyebelin, kadang usil,
+                tengil tapi tetap jadi kamu yang aku kenal selama ini. Semoga di umur yang baru ini semuanya
+                berjalan lebih baik buat kamuu,, dan kalau nanti ada hari yang terasa berat kalau masih ada aku
+                disitu kamu bisa minta tolong ke akuu, aku disini ada buat kamuu, aku akan selalu di samping muu
+                inget ituu, dan jangan lupa banyak orang yang selalu bisa membantumu jadi jangan terlalu memaksakan
+                dirimu sendiri, sesekali minta tolonglah ke sekitar atau kan ada aku sesekali andalin aku, jangan
+                selalu sendirii okeei cantikuu, maniesskuu, sayangkuu.🩷 Aku yakin kamu ga akan pernah sendirian,
+                karena aku yakin akan selalu ada orang yang akan membantu kita di saat kita sedang menjalani hal
+                yang berat. Semoga hal hal baik selalu ada di sekitarmu selamanya.</p>
+
+            <p class="typing-text" style="margin-bottom: 40px;">
+                Selamat bertambah usia yaa Cantikuu, Semestakuu.. HAPPY BIRTHDAY TO YOUU 🎉 Semoga kamu selalu punya
+                alasan buat senyum, dan semoga aku masih bisa jadi salah satu orang yang ikut lihat kamu tumbuh jadi
+                versi kamu yang lebih baik. lovee u moree sayangg🩷
+
             </p>
 
             <hr style="border: 0; border-top: 1px solid rgba(140, 27, 68, 0.25); margin-bottom: 20px;">
             <p style="font-size: 0.95rem; opacity: 0.85; margin-bottom: 5px; color: #1a3e5c;">Dari orang yang paling
                 bersyukur memilikimu,
             </p>
-            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Farold
+            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Nova Ameliaa
             </p>
 
             <!-- Tombol Tiup Lilin -->
@@ -265,7 +316,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">2</span>
+                                <span class="candle-digit">1</span>
                             </div>
                         </div>
                         <!-- Angka 4 -->
@@ -274,7 +325,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">0</span>
+                                <span class="candle-digit">7</span>
                             </div>
                         </div>
                     </div>

@@ -908,14 +908,6 @@ body {
     box-shadow: 0 12px 30px rgba(0, 45, 80, 0.35), 0 0 25px rgba(255, 255, 255, 0.8) !important;
 }
 
-/* Format Lanskap 3:2 untuk Kartu ke-4 & ke-5 */
-.scratch-card:nth-child(4),
-.scratch-card:nth-child(5),
-.scratch-card.card-landscape {
-    width: 420px;
-    aspect-ratio: 3 / 2;
-}
-
 .scratch-card img {
     width: 100%;
     height: 100%;
@@ -934,6 +926,71 @@ body {
     cursor: pointer;
     touch-action: none;
     border-radius: inherit;
+}
+
+/* =========================================
+   TAMPILAN VIDEO DI BAWAH CORE MEMORIES
+========================================= */
+.video-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-memory-card {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 12px 35px rgba(0, 45, 80, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.video-memory-card.is-landscape {
+    max-width: 560px;
+}
+
+.video-memory-card:hover {
+    transform: translateY(-4px);
+    border-color: #8c1b44;
+    box-shadow: 0 16px 40px rgba(140, 27, 68, 0.25);
+}
+
+.video-frame {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    background: #081c32;
+    line-height: 0;
+}
+
+.memory-video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 478 / 850;
+    display: block;
+    object-fit: contain;
+    background: #081c32;
+}
+
+.video-caption {
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    font-style: italic;
+    font-weight: 500;
+    color: #0b2b48;
+    text-align: center;
 }
 
 /* =========================================
@@ -1197,7 +1254,7 @@ body {
 @media (max-width: 600px) {
 
     /* =========================================
-       PENYESUAIAN MOBILE UNTUK KARTU FAVORITE (2 KARTU)
+       PENYESUAIAN MOBILE UNTUK KARTU FAVORITE (4 KARTU)
     ========================================= */
     .solar-system {
         height: auto;
@@ -1211,7 +1268,7 @@ body {
         gap: 12px;
         flex-direction: row;
         justify-content: center;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
     }
 
     .planet-card {
@@ -1265,16 +1322,6 @@ body {
         font-size: 0.7rem;
     }
 
-    /* Penyesuaian Kartu 4 & 5 Tetap Terlihat Besar di Layar HP (3:2) */
-    .scratch-card:nth-child(4),
-    .scratch-card:nth-child(5),
-    .scratch-card.card-landscape {
-        width: 86vw;
-        max-width: 360px;
-        min-width: 290px;
-        aspect-ratio: 3 / 2;
-    }
-
     /* Hilangkan animasi floating konstan di HP agar scrolling super mulus */
     .scratch-card,
     .scratch-card:nth-child(even) {
@@ -1288,6 +1335,21 @@ body {
 
     .birthday-photo {
         animation: none !important;
+    }
+
+    .video-memory-card {
+        max-width: 300px;
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .video-memory-card.is-landscape {
+        max-width: 100%;
+    }
+
+    .video-caption {
+        font-size: 0.88rem;
+        margin-top: 12px;
     }
 
     .polaroid-grid {

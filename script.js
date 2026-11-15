@@ -502,7 +502,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "1710";
+        const SECRET_PIN = "0809";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -773,12 +773,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // D. JIKA YANG DIKLIK ADALAH GALERI CINTA
                 else {
                     modalImg.src = this.src;
-                    const cardParent = this.closest('.scratch-card');
-                    if (cardParent && (cardParent.classList.contains('card-landscape') || cardParent.matches(':nth-child(4), :nth-child(5)'))) {
-                        modalImg.style.aspectRatio = "3 / 2";
-                    } else {
-                        modalImg.style.aspectRatio = "9 / 16";
-                    }
+                    modalImg.style.aspectRatio = "9 / 16";
                 }
 
                 modal.classList.add('show-modal');
@@ -1206,9 +1201,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(() => {
             const cardEl = canvas.parentElement;
-            const cWidth = (cardEl && cardEl.offsetWidth > 0) ? cardEl.offsetWidth : (cardEl && cardEl.classList.contains('card-landscape') ? 420 : 220);
-            const isLandscape = cardEl && (cardEl.classList.contains('card-landscape') || index >= 3);
-            const cHeight = (cardEl && cardEl.offsetHeight > 0) ? cardEl.offsetHeight : Math.round(isLandscape ? cWidth * 2 / 3 : cWidth * 16 / 9);
+            const cWidth = (cardEl && cardEl.offsetWidth > 0) ? cardEl.offsetWidth : 220;
+            const cHeight = (cardEl && cardEl.offsetHeight > 0) ? cardEl.offsetHeight : Math.round(cWidth * 16 / 9);
 
             canvas.width = cWidth;
             canvas.height = cHeight;
@@ -1657,3 +1651,86 @@ function buatConfetti() {
     // Gelombang 3: Hujan confetti lanjutan
     setTimeout(() => burstWave(40, 0), 2000);
 }
+
+// ==========================================
+// VIDEO CORE MEMORIES (Rasio Aspek Otomatis & Sinkronisasi Audio)
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const memoryVideo = document.getElementById('memory-video');
+    if (!memoryVideo) return;
+
+    function syncVideoAspectRatio() {
+        if (memoryVideo.videoWidth > 0 && memoryVideo.videoHeight > 0) {
+            memoryVideo.style.aspectRatio = `${memoryVideo.videoWidth} / ${memoryVideo.videoHeight}`;
+            const card = memoryVideo.closest('.video-memory-card');
+            if (card) {
+                card.classList.toggle('is-landscape', memoryVideo.videoWidth > memoryVideo.videoHeight);
+            }
+        }
+    }
+
+    if (memoryVideo.readyState >= 1) {
+        syncVideoAspectRatio();
+    } else {
+        memoryVideo.addEventListener('loadedmetadata', syncVideoAspectRatio);
+    }
+
+    let wasBgMusicPlayingBeforeVideo = false;
+    const bgMusic = document.getElementById('bg-music');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+
+    function updateMusicIcons(isPlaying) {
+        if (iconPlay) iconPlay.style.display = isPlaying ? 'none' : 'block';
+        if (iconPause) iconPause.style.display = isPlaying ? 'block' : 'none';
+    }
+
+    // Default: audio video selalu mute
+    memoryVideo.muted = true;
+    memoryVideo.defaultMuted = true;
+
+    // Video "bersuara" = sedang diputar DAN tidak di-mute
+    function isVideoAudible() {
+        return !memoryVideo.paused && !memoryVideo.ended && !memoryVideo.muted && memoryVideo.volume > 0;
+    }
+
+    function pauseBgMusicForVideo() {
+        if (bgMusic && !bgMusic.paused) {
+            wasBgMusicPlayingBeforeVideo = true;
+            bgMusic.pause();
+            updateMusicIcons(false);
+        }
+    }
+
+    function resumeBgMusicIfNeeded() {
+        if (wasBgMusicPlayingBeforeVideo && bgMusic && bgMusic.paused) {
+            wasBgMusicPlayingBeforeVideo = false;
+            bgMusic.play().then(() => {
+                updateMusicIcons(true);
+            }).catch(() => {});
+        }
+    }
+
+    function syncAudioState() {
+        if (isVideoAudible()) {
+            pauseBgMusicForVideo();
+        } else {
+            resumeBgMusicIfNeeded();
+        }
+    }
+
+    // Jika lagu website diputar manual saat video bersuara, mute video agar tidak bertabrakan
+    if (bgMusic) {
+        bgMusic.addEventListener('play', () => {
+            wasBgMusicPlayingBeforeVideo = false;
+            if (isVideoAudible()) {
+                memoryVideo.muted = true;
+            }
+        });
+    }
+
+    memoryVideo.addEventListener('volumechange', syncAudioState);
+    memoryVideo.addEventListener('play', syncAudioState);
+    memoryVideo.addEventListener('pause', syncAudioState);
+    memoryVideo.addEventListener('ended', syncAudioState);
+});
