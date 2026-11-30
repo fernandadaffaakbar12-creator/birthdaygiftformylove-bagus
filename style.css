@@ -518,16 +518,23 @@ body {
 }
 
 /* =========================================
-   FOTO BIRTHDAY (PNG Transparan)
+   FOTO BIRTHDAY (Slide 1 - Tampilan Awal)
 ========================================= */
 .birthday-photo {
-    width: 280px;
-    max-width: 70%;
-    height: auto;
-    margin: 20px auto 15px auto;
+    width: 195px;
+    max-width: 60%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    margin: 14px auto 18px auto;
     display: block;
-    filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.45));
-    animation: float-birthday-photo 4s ease-in-out infinite;
+    border-radius: 18px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 26px rgba(11, 43, 72, 0.2), 0 0 0 1px rgba(140, 27, 68, 0.14);
+    animation: float-birthday-photo 4.5s ease-in-out infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 @keyframes float-birthday-photo {
@@ -535,7 +542,7 @@ body {
         transform: translateY(0);
     }
     50% {
-        transform: translateY(-10px);
+        transform: translateY(-6px);
     }
 }
 
@@ -602,68 +609,132 @@ body {
 }
 
 /* =========================================
-   KARTU FAVORITE (Slide 3 - Tentangmu: 2 Kartu Statis)
+   KARTU FAVORITE (Slide 3 - Interactive 3D Carousel)
 ========================================= */
 .solar-system {
     position: relative;
     width: 100%;
     height: auto;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     overflow: visible;
-    margin-top: 25px;
-    margin-bottom: 20px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    perspective: 1100px;
 }
 
-/* Wadah 2 Kartu Berdampingan (Tidak Berputar) */
+/* Stage 3D Carousel Interaktif */
 .orbit-track {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    flex-wrap: wrap;
     width: 100%;
-    max-width: 560px;
+    max-width: 620px;
+    height: 360px;
     margin: 0 auto;
+    transform-style: preserve-3d;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
     z-index: 1;
 }
 
-/* Desain Kartu Foto */
+.orbit-track:active {
+    cursor: grabbing;
+}
+
+/* Desain Kartu Foto 3D */
 .planet-card {
-    position: relative;
-    width: 220px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 215px;
     height: auto;
-    min-height: 310px;
-    background: rgba(255, 255, 255, 0.82);
+    min-height: 305px;
+    background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1.5px solid rgba(255, 255, 255, 0.95);
-    border-radius: 16px;
-    padding: 15px;
+    border-radius: 18px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 10px 30px rgba(0, 45, 80, 0.2);
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 12px 32px rgba(0, 45, 80, 0.2);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        filter 0.55s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
     cursor: pointer;
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
 }
 
-.planet-card:hover {
-    transform: translateY(-8px) scale(1.02);
+.planet-card.is-active {
+    transform: translate(-50%, -50%) translateZ(45px) scale(1.04) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    z-index: 5;
+    opacity: 1;
+    filter: none;
+    pointer-events: auto;
+    border-color: rgba(140, 27, 68, 0.65);
+    box-shadow: 0 18px 42px rgba(140, 27, 68, 0.28), 0 0 22px rgba(255, 255, 255, 0.7);
+}
+
+.planet-card.is-active:hover {
     border-color: #8c1b44;
-    box-shadow: 0 15px 35px rgba(140, 27, 68, 0.35);
+    box-shadow: 0 22px 48px rgba(140, 27, 68, 0.36), 0 0 28px rgba(255, 255, 255, 0.85);
+}
+
+.planet-card.is-prev {
+    transform: translate(calc(-50% - 165px), -50%) translateZ(-60px) rotateY(22deg) scale(0.86);
+    z-index: 3;
+    opacity: 0.85;
+    filter: brightness(0.94);
+    pointer-events: auto;
+}
+
+.planet-card.is-next {
+    transform: translate(calc(-50% + 165px), -50%) translateZ(-60px) rotateY(-22deg) scale(0.86);
+    z-index: 3;
+    opacity: 0.85;
+    filter: brightness(0.94);
+    pointer-events: auto;
+}
+
+.planet-card.is-far-prev {
+    transform: translate(calc(-50% - 265px), -50%) translateZ(-140px) rotateY(34deg) scale(0.72);
+    z-index: 1;
+    opacity: 0.42;
+    filter: brightness(0.88);
+    pointer-events: auto;
+}
+
+.planet-card.is-far-next {
+    transform: translate(calc(-50% + 265px), -50%) translateZ(-140px) rotateY(-34deg) scale(0.72);
+    z-index: 1;
+    opacity: 0.42;
+    filter: brightness(0.88);
+    pointer-events: auto;
 }
 
 .planet-card img {
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 12px;
     margin-bottom: 12px;
     border: 2px solid rgba(255, 255, 255, 0.9);
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.planet-card img.is-fading {
+    opacity: 0.15;
 }
 
 .planet-caption {
@@ -675,6 +746,79 @@ body {
     text-shadow: none;
     text-align: center;
     margin: 0;
+}
+
+.orbit-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 14px;
+    z-index: 6;
+}
+
+.orbit-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #8c1b44;
+    font-size: 1.4rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 45, 80, 0.16);
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.orbit-nav-btn:hover {
+    background: #8c1b44;
+    color: #ffffff;
+    transform: scale(1.08);
+    box-shadow: 0 8px 22px rgba(140, 27, 68, 0.35);
+}
+
+.orbit-nav-btn:active {
+    transform: scale(0.95);
+}
+
+.orbit-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.orbit-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(11, 43, 72, 0.28);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease, transform 0.25s ease;
+}
+
+.orbit-dot.is-active {
+    width: 24px;
+    background: #8c1b44;
+    box-shadow: 0 0 10px rgba(140, 27, 68, 0.45);
+}
+
+.orbit-hint {
+    margin-top: 10px;
+    margin-bottom: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-style: italic;
+    color: #8c1b44;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.85);
 }
 
 /* =========================================
@@ -803,7 +947,7 @@ body {
 }
 
 /* =========================================
-   GALERI SCROLL KE SAMPING 9:16 (Slide 4)
+   GALERI SCROLL KE SAMPING 3:4 (Slide 4)
 ========================================= */
 .gallery-scroll {
     display: flex;
@@ -886,8 +1030,8 @@ body {
 .scratch-card {
     position: relative;
     flex: 0 0 auto;
-    width: 220px;
-    aspect-ratio: 9 / 16;
+    width: 270px;
+    aspect-ratio: 3 / 4;
     border-radius: 14px;
     border: 2px solid rgba(255, 255, 255, 0.75) !important;
     box-shadow: 0 8px 25px rgba(0, 45, 80, 0.22), 0 0 15px rgba(255, 255, 255, 0.4) !important;
@@ -935,58 +1079,71 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px 16px;
+}
+
+.video-memories-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
 }
 
 .video-memory-card {
     width: 100%;
-    max-width: 340px;
+    max-width: 360px;
     margin: 0 auto;
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1.5px solid rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 16px;
-    box-shadow: 0 12px 35px rgba(0, 45, 80, 0.2);
+    border-radius: 22px;
+    padding: 16px 16px 20px;
+    box-shadow: 0 14px 36px rgba(0, 45, 80, 0.2);
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 14px;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .video-memory-card.is-landscape {
-    max-width: 560px;
+    max-width: 580px;
 }
 
 .video-memory-card:hover {
     transform: translateY(-4px);
     border-color: #8c1b44;
-    box-shadow: 0 16px 40px rgba(140, 27, 68, 0.25);
+    box-shadow: 0 18px 42px rgba(140, 27, 68, 0.25);
 }
 
 .video-frame {
     width: 100%;
+    aspect-ratio: var(--video-ratio, 478 / 850);
     border-radius: 14px;
     overflow: hidden;
-    border: 2px solid rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 18px rgba(8, 28, 50, 0.16);
     background: #081c32;
     line-height: 0;
 }
 
 .memory-video {
     width: 100%;
-    height: auto;
-    aspect-ratio: 478 / 850;
+    height: 100%;
     display: block;
     object-fit: contain;
     background: #081c32;
 }
 
 .video-caption {
-    margin-top: 14px;
-    margin-bottom: 0;
-    font-size: 0.95rem;
-    line-height: 1.55;
+    margin: 0;
+    padding: 12px 8px 0;
+    border-top: 1px solid rgba(140, 27, 68, 0.18);
+    width: 100%;
+    font-size: 0.93rem;
+    line-height: 1.65;
     font-style: italic;
     font-weight: 500;
     color: #0b2b48;
@@ -1109,7 +1266,8 @@ body {
 
 #modal-img {
     max-width: 90vw;
-    max-height: 90vh;
+    max-height: 82vh;
+    object-fit: cover;
     border-radius: 15px;
     box-shadow: 0 10px 50px rgba(255, 182, 193, 0.5);
     transform: scale(0.7);
@@ -1254,37 +1412,62 @@ body {
 @media (max-width: 600px) {
 
     /* =========================================
-       PENYESUAIAN MOBILE UNTUK KARTU FAVORITE (4 KARTU)
+       PENYESUAIAN MOBILE UNTUK KARTU FAVORITE (3D CAROUSEL)
     ========================================= */
     .solar-system {
         height: auto;
-        margin-top: 15px;
+        margin-top: 10px;
         margin-bottom: 10px;
+        overflow: hidden;
     }
 
     .orbit-track {
         width: 100%;
-        height: auto;
-        gap: 12px;
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
+        height: 295px;
     }
 
     .planet-card {
-        width: calc(50% - 6px);
-        max-width: 155px;
-        min-height: 220px;
+        width: 175px;
+        min-height: 252px;
         padding: 10px;
-        border-radius: 14px;
+        border-radius: 15px;
     }
 
-    .planet-card:hover {
-        transform: translateY(-4px) scale(1.02);
+    .planet-card.is-prev {
+        transform: translate(calc(-50% - 102px), -50%) translateZ(-55px) rotateY(22deg) scale(0.84);
+    }
+
+    .planet-card.is-next {
+        transform: translate(calc(-50% + 102px), -50%) translateZ(-55px) rotateY(-22deg) scale(0.84);
+    }
+
+    .planet-card.is-far-prev {
+        transform: translate(calc(-50% - 165px), -50%) translateZ(-125px) rotateY(32deg) scale(0.68);
+        opacity: 0.25;
+    }
+
+    .planet-card.is-far-next {
+        transform: translate(calc(-50% + 165px), -50%) translateZ(-125px) rotateY(-32deg) scale(0.68);
+        opacity: 0.25;
     }
 
     .planet-caption {
-        font-size: 0.78rem;
+        font-size: 0.82rem;
+    }
+
+    .orbit-controls {
+        margin-top: 10px;
+        gap: 12px;
+    }
+
+    .orbit-nav-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 1.3rem;
+    }
+
+    .orbit-hint {
+        font-size: 0.74rem;
     }
 
     #main-content {
@@ -1326,21 +1509,33 @@ body {
     .scratch-card,
     .scratch-card:nth-child(even) {
         animation: none !important;
+        width: min(76vw, 300px);
+        aspect-ratio: 3 / 4;
     }
 
     .gallery-scroll {
+        padding: 16px 4px;
         -webkit-overflow-scrolling: touch;
         transform: translateZ(0);
     }
 
     .birthday-photo {
+        width: 165px;
+        max-width: 56vw;
+        margin: 12px auto 16px auto;
+        border-radius: 16px;
         animation: none !important;
     }
 
+    .video-memories-list {
+        gap: 20px;
+    }
+
     .video-memory-card {
-        max-width: 300px;
-        padding: 12px;
-        border-radius: 16px;
+        max-width: 310px;
+        padding: 12px 12px 16px;
+        border-radius: 18px;
+        gap: 12px;
     }
 
     .video-memory-card.is-landscape {
@@ -1348,8 +1543,9 @@ body {
     }
 
     .video-caption {
-        font-size: 0.88rem;
-        margin-top: 12px;
+        font-size: 0.87rem;
+        line-height: 1.6;
+        padding: 10px 4px 0;
     }
 
     .polaroid-grid {
@@ -1899,10 +2095,10 @@ body {
 .candle-body {
     width: 12px;
     height: 50px;
-    background: linear-gradient(180deg, #ff9ecf, #e876a8);
+    background: linear-gradient(180deg, #f3d6a4, #c9924b);
     border-radius: 2px 2px 0 0;
     position: relative;
-    box-shadow: inset -2px 0 4px rgba(0,0,0,0.15);
+    box-shadow: inset -2px 0 4px rgba(0,0,0,0.2);
 }
 
 .candle-body::before {
@@ -1949,32 +2145,31 @@ body {
     line-height: 1;
     position: relative;
     z-index: 1;
-    /* Wax gradient effect */
+    /* Caramel-gold wax gradient untuk tema coklat susu */
     background: linear-gradient(
         180deg,
-        #ffcce0 0%,
-        #ffb6d3 15%,
-        #ff9ecf 30%,
-        #e876a8 55%,
-        #d65d8c 75%,
-        #c44e7d 100%
+        #fff4d6 0%,
+        #f5d393 20%,
+        #e0ab5a 48%,
+        #be7f32 76%,
+        #935a1d 100%
     );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     /* 3D wax-like depth with paint-order trick */
     paint-order: stroke fill;
-    -webkit-text-stroke: 3px rgba(200, 80, 130, 0.5);
-    filter: drop-shadow(1px 2px 1px rgba(0,0,0,0.35))
-            drop-shadow(-1px 0px 1px rgba(255,255,255,0.15))
-            drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+    -webkit-text-stroke: 3px rgba(102, 56, 20, 0.6);
+    filter: drop-shadow(1px 2px 1px rgba(0,0,0,0.4))
+            drop-shadow(-1px 0px 1px rgba(255,245,220,0.2))
+            drop-shadow(0 4px 8px rgba(0,0,0,0.3));
 }
 
 
 
 /* Efek glow di sekitar lilin angka */
 .number-candle {
-    filter: drop-shadow(0 0 12px rgba(255, 160, 200, 0.35));
+    filter: drop-shadow(0 0 12px rgba(235, 180, 95, 0.38));
 }
 
 /* Highlight sinar di atas angka */
@@ -2086,94 +2281,137 @@ body {
     100% { opacity: 0; transform: translateX(-50%) translateY(-30px); }
 }
 
-/* KUE */
+/* KUE (Tema Coklat Susu) */
 .cake {
     position: relative;
-    width: 200px;
+    width: 210px;
 }
 
 .cake-top {
-    width: 200px;
-    height: 18px;
-    background: linear-gradient(180deg, #ffb6c1, #ff8fa3);
-    border-radius: 8px 8px 0 0;
+    width: 210px;
+    height: 20px;
+    background: linear-gradient(180deg, #5c331c 0%, #422211 100%);
+    border-radius: 10px 10px 0 0;
     position: relative;
-    z-index: 1;
-    box-shadow: 0 -2px 8px rgba(255, 182, 193, 0.3);
+    z-index: 2;
+    box-shadow: inset 0 2px 5px rgba(255, 224, 185, 0.25), 0 -2px 10px rgba(92, 51, 28, 0.35);
 }
 
 .cake-middle {
-    width: 200px;
-    height: 55px;
-    background: linear-gradient(180deg, #f8e0e6, #f0c8d0);
+    width: 210px;
+    height: 56px;
+    background: linear-gradient(
+        180deg,
+        #c8996f 0%,
+        #b58054 44%,
+        #f7ebd9 45%,
+        #efe0c8 58%,
+        #b27c50 59%,
+        #9f6a40 100%
+    );
     position: relative;
-    border-left: 3px solid rgba(255,255,255,0.1);
-    border-right: 3px solid rgba(0,0,0,0.05);
+    border-left: 3px solid rgba(255, 240, 220, 0.14);
+    border-right: 3px solid rgba(35, 15, 5, 0.14);
 }
 
 .cake-bottom {
-    width: 200px;
-    height: 55px;
-    background: linear-gradient(180deg, #e8a0b0, #d68898);
-    border-radius: 0 0 8px 8px;
+    width: 210px;
+    height: 58px;
+    background: linear-gradient(180deg, #8a5632 0%, #6b3f20 100%);
+    border-top: 5px solid #f4e6d2;
+    border-radius: 0 0 10px 10px;
     position: relative;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    border-left: 3px solid rgba(255,255,255,0.1);
-    border-right: 3px solid rgba(0,0,0,0.05);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+    border-left: 3px solid rgba(255, 240, 220, 0.1);
+    border-right: 3px solid rgba(25, 10, 4, 0.18);
 }
 
-/* Frosting drips */
+/* Lelehan Ganache Coklat */
 .cake-frosting {
     position: absolute;
-    top: 15px;
+    top: 16px;
     left: 0;
     width: 100%;
     display: flex;
     justify-content: space-around;
-    z-index: 2;
+    z-index: 3;
 }
 
 .cake-frosting span {
     display: block;
-    width: 16px;
+    width: 17px;
     height: 22px;
-    background: linear-gradient(180deg, #ffb6c1, #ff9eaf);
+    background: linear-gradient(180deg, #4b2714 0%, #371b0d 100%);
     border-radius: 0 0 50% 50%;
+    box-shadow: inset 2px 0 3px rgba(255, 220, 185, 0.14), inset -2px 0 3px rgba(0, 0, 0, 0.3);
     animation: frostDrip 3s ease-in-out infinite alternate;
 }
 
 .cake-frosting span:nth-child(even) {
-    height: 28px;
+    height: 30px;
     animation-delay: 0.5s;
 }
 
 @keyframes frostDrip {
     0% { transform: scaleY(1); }
-    100% { transform: scaleY(1.15); }
+    100% { transform: scaleY(1.12); }
 }
 
-/* Dekorasi */
+/* Dekorasi Choco & Milk Cream Pearls */
 .cake-decoration {
     position: absolute;
-    bottom: 60px;
+    bottom: 53px;
     left: 0;
     width: 100%;
     display: flex;
-    justify-content: space-around;
-    padding: 0 10px;
-    font-size: 0.8rem;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 0 12px;
+    z-index: 4;
 }
 
-/* Glow di sekitar kue */
+.cake-decoration .choco-dot,
+.cake-decoration .cream-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.cake-decoration .choco-dot {
+    background: radial-gradient(circle at 32% 30%, #8c5835, #472411 65%, #2b1307 100%);
+    border: 1px solid rgba(255, 226, 188, 0.35);
+}
+
+.cake-decoration .cream-dot {
+    background: radial-gradient(circle at 32% 30%, #ffffff, #f5e6cf 65%, #d6bc98 100%);
+    border: 1px solid rgba(110, 65, 32, 0.25);
+}
+
+/* Alas / Piring Kue Elegan */
+.cake-plate {
+    width: 244px;
+    height: 12px;
+    margin-left: -17px;
+    margin-top: -2px;
+    background: linear-gradient(180deg, #e7d4b8 0%, #bfa077 55%, #8f6e47 100%);
+    border-radius: 4px 4px 12px 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+/* Glow hangat di sekitar kue */
 .cake-container::after {
     content: '';
     position: absolute;
-    bottom: -10px;
+    bottom: -14px;
     left: 50%;
     transform: translateX(-50%);
-    width: 250px;
+    width: 270px;
     height: 60px;
-    background: radial-gradient(ellipse, rgba(255, 182, 193, 0.15), transparent 70%);
+    background: radial-gradient(ellipse, rgba(214, 164, 106, 0.22), transparent 70%);
     border-radius: 50%;
     z-index: 0;
 }

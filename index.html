@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Happy Birthday My Love Noval!</title>
+    <title>Happy Birthday My Love Bagus!</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap"
         rel="stylesheet">
@@ -13,7 +13,7 @@
 
 <body>
     <audio id="bg-music" loop>
-        <source src="audio/LANY - you! (Lyrics).mp3" type="audio/mpeg">
+        <source src="audio/Nadhif Basalamah - penjaga hati Lirik.mp3" type="audio/mpeg">
     </audio>
 
     <div id="music-popup" class="music-popup">
@@ -21,9 +21,10 @@
         <img src="img/5.jpeg" alt="Album Cover" class="album-cover">
         <div class="music-info">
             <div class="song-title-marquee">
-                <span class="song-title-text">You &nbsp;&nbsp;&nbsp;&nbsp;You&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                <span class="song-title-text">Penjaga Hati &nbsp;&nbsp;&nbsp;&nbsp;Penjaga
+                    Hati&nbsp;&nbsp;&nbsp;&nbsp;</span>
             </div>
-            <p class="artist-name">LANY</p>
+            <p class="artist-name">Nadhif Basalamah</p>
         </div>
         <button id="play-pause-btn" class="play-pause-btn" onclick="toggleMusic()">
             <!-- SVG Pause Icon -->
@@ -102,9 +103,6 @@
 
         <section class="slide glass-panel show-on-scroll">
             <h1 class="aesthetic-font fade-in-text">Happy Birthday,<br>My Everything</h1>
-            <p class="aesthetic-font fade-in-text"
-                style="font-size: 1.3rem; color: #1a3e5c; margin-top: -5px; margin-bottom: 10px; letter-spacing: 2px;">-
-                Noval -</p>
             <img src="img/foto-pacar.png" alt="Foto Pacar" class="birthday-photo fade-in-text">
             <p class="typing-text">selamat bertambah usia, cintaku. hari ini adalah tentang kamu, tentang semua kerja
                 kerasmu, tawa kamu, dan semua hal hebat yang sudah kamu lewati sampai detik ini.</p>
@@ -148,29 +146,44 @@
             <div class="solar-system">
                 <div class="orbit-track">
 
-                    <div class="planet-card item1" data-caption="Ayam Geprek">
+                    <div class="planet-card item1" data-caption="Nasi Goreng">
                         <img src="img/favorite-food.jpg" alt="Food">
                         <p class="planet-caption">Your favorite food</p>
                     </div>
 
-                    <div class="planet-card item2" data-caption="Matcha">
+                    <div class="planet-card item2" data-caption="Susu">
                         <img src="img/favorite-drink.jpg" alt="Drink">
                         <p class="planet-caption">Your favorite drink</p>
                     </div>
 
                     <div class="planet-card item3"
-                        data-embed="https://open.spotify.com/embed/track/0fpv8aNzuhHfD3Nssc3mwT?utm_source=generator&si=4131371ec579473c"
-                        data-caption="Argata - Romi Jahat, Nully">
+                        data-embed="https://open.spotify.com/embed/track/1GK0IE5FNd8M66A109z6jm?utm_source=generator&si=10abe76506334280"
+                        data-caption="Dewi - Threesixty Skatepunk">
                         <img src="img/favorite-song.jpg" alt="Song">
                         <p class="planet-caption">Your favorite song</p>
                     </div>
 
-                    <div class="planet-card item4" data-caption="Nova Ameliaa">
+                    <div class="planet-card item4" data-caption="Dewi">
                         <img src="img/favorite-person.jpeg" alt="Person">
                         <p class="planet-caption">Your favorite person</p>
                     </div>
 
+                    <div class="planet-card item5" data-caption="Keliling Dunia" data-modal-ratio="9 / 16"
+                        data-images="img/hobby 1.jpeg,img/hobby 2.jpeg,img/hobby 3.jpeg">
+                        <img src="img/hobby 1.jpeg" alt="Hobby">
+                        <p class="planet-caption">Your favorite hobby</p>
+                    </div>
+
                 </div>
+
+                <div class="orbit-controls" aria-label="Navigasi kartu favorite">
+                    <button type="button" id="orbit-prev" class="orbit-nav-btn"
+                        aria-label="Kartu sebelumnya">&#8249;</button>
+                    <div id="orbit-dots" class="orbit-dots"></div>
+                    <button type="button" id="orbit-next" class="orbit-nav-btn"
+                        aria-label="Kartu berikutnya">&#8250;</button>
+                </div>
+                <p class="orbit-hint">✨ Geser atau klik kartu di tengah untuk melihat detailnya ✨</p>
             </div>
         </section>
 
@@ -207,10 +220,6 @@
                     <img src="img/6.jpeg" alt="Kenangan 6">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
-                <div class="scratch-card">
-                    <img src="img/7.jpeg" alt="Kenangan 7">
-                    <canvas class="scratch-canvas"></canvas>
-                </div>
             </div>
             <p id="gallery-hint" class="gallery-hint">✨ Gosok semua fotonya dulu yaa! ✨</p>
             <div id="gallery-slider" class="gallery-slider">
@@ -221,17 +230,37 @@
         </section>
 
         <section class="slide photo-panel video-panel show-on-scroll">
-            <div class="video-memory-card">
-                <div class="video-frame">
-                    <video id="memory-video" class="memory-video" controls playsinline muted preload="metadata">
-                        <source src="video/1.mp4#t=0.001" type="video/mp4">
-                        Browser kamu tidak mendukung pemutaran video.
-                    </video>
+            <div class="video-memories-list">
+                <div class="video-memory-card">
+                    <div class="video-frame" style="--video-ratio: 478 / 850;">
+                        <video id="memory-video" class="memory-video" autoplay loop muted playsinline controls
+                            preload="auto">
+                            <source src="video/1.mp4#t=0.001" type="video/mp4">
+                            Browser kamu tidak mendukung pemutaran video.
+                        </video>
+                    </div>
+                    <p class="video-caption">
+                        Di sepanjang jalan yang kita lewati berdua, rasanya selalu sederhana tapi hangat—cukup kamu di
+                        depan,
+                        aku bersandar di belakang, ditemani langit cerah yang jadi saksi. Semoga perjalanan kita selalu
+                        sejauh ini, sehangat ini, dan selalu pulang ke satu sama lain. 🤍
+                    </p>
                 </div>
-                <p class="video-caption">
-                    Just a little clip of me singing along, making silly faces, and smiling into the camera—a small
-                    reminder that whenever things get tiring, I'll always want to stay right beside you. 🤍
-                </p>
+
+                <div class="video-memory-card is-landscape">
+                    <div class="video-frame" style="--video-ratio: 848 / 478;">
+                        <video id="memory-video-2" class="memory-video" autoplay loop muted playsinline controls
+                            preload="auto">
+                            <source src="video/2.mp4#t=0.001" type="video/mp4">
+                            Browser kamu tidak mendukung pemutaran video.
+                        </video>
+                    </div>
+                    <p class="video-caption">
+                        Momen-momen receh dan tawa kecil seperti ini yang selalu jadi favoritku—saat kita bisa jadi diri
+                        sendiri, saling bercanda tanpa jaim, dan tetap merasa paling bahagia cuma karena ada kamu di
+                        sampingku. 🤍
+                    </p>
+                </div>
             </div>
         </section>
 
@@ -247,11 +276,11 @@
                 </div>
                 <div class="polaroid">
                     <img src="img/My.jpeg" alt="Foto Pribadi 3">
-                    <p class="caption">So</p>
+                    <p class="caption">My</p>
                 </div>
                 <div class="polaroid">
                     <img src="img/Mine.jpeg" alt="Foto Pribadi 4">
-                    <p class="caption">Handsome</p>
+                    <p class="caption">Mine</p>
                 </div>
             </div>
         </section>
@@ -277,12 +306,12 @@
                 disitu kamu bisa minta tolong ke akuu, aku disini ada buat kamuu, aku akan selalu di samping muu
                 inget ituu, dan jangan lupa banyak orang yang selalu bisa membantumu jadi jangan terlalu memaksakan
                 dirimu sendiri, sesekali minta tolonglah ke sekitar atau kan ada aku sesekali andalin aku, jangan
-                selalu sendirii okeei cantikuu, maniesskuu, sayangkuu.🩷 Aku yakin kamu ga akan pernah sendirian,
+                selalu sendirii okeei sayangkuu.🩷 Aku yakin kamu ga akan pernah sendirian,
                 karena aku yakin akan selalu ada orang yang akan membantu kita di saat kita sedang menjalani hal
                 yang berat. Semoga hal hal baik selalu ada di sekitarmu selamanya.</p>
 
             <p class="typing-text" style="margin-bottom: 40px;">
-                Selamat bertambah usia yaa Cantikuu, Semestakuu.. HAPPY BIRTHDAY TO YOUU 🎉 Semoga kamu selalu punya
+                Selamat bertambah usia yaa semestakuu.. HAPPY BIRTHDAY TO YOUU 🎉 Semoga kamu selalu punya
                 alasan buat senyum, dan semoga aku masih bisa jadi salah satu orang yang ikut lihat kamu tumbuh jadi
                 versi kamu yang lebih baik. lovee u moree sayangg🩷
 
@@ -292,7 +321,7 @@
             <p style="font-size: 0.95rem; opacity: 0.85; margin-bottom: 5px; color: #1a3e5c;">Dari orang yang paling
                 bersyukur memilikimu,
             </p>
-            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Nova Ameliaa
+            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Dewi
             </p>
 
             <!-- Tombol Tiup Lilin -->
@@ -316,7 +345,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">1</span>
+                                <span class="candle-digit">2</span>
                             </div>
                         </div>
                         <!-- Angka 4 -->
@@ -325,7 +354,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">7</span>
+                                <span class="candle-digit">2</span>
                             </div>
                         </div>
                     </div>
@@ -340,8 +369,10 @@
                             <span></span><span></span><span></span><span></span>
                         </div>
                         <div class="cake-decoration">
-                            <span>🌸</span><span>✨</span><span>🌸</span><span>✨</span><span>🌸</span>
+                            <span class="choco-dot"></span><span class="cream-dot"></span><span
+                                class="choco-dot"></span><span class="cream-dot"></span><span class="choco-dot"></span>
                         </div>
+                        <div class="cake-plate"></div>
                     </div>
                 </div>
 

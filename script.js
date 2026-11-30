@@ -502,7 +502,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "2708";
+        const SECRET_PIN = "0207";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -708,6 +708,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (daftarFoto.length > 0 && modal && modalImg) {
         daftarFoto.forEach(foto => {
             foto.addEventListener('click', function () {
+                // Untuk kartu favorite di 3D carousel: hanya buka modal jika kartu sedang di tengah (aktif) & bukan hasil geser
+                if (this.classList.contains('planet-card')) {
+                    const track = this.closest('.orbit-track');
+                    if (track && track.dataset.justDragged === 'true') return;
+                    if (!this.classList.contains('is-active')) return;
+                }
 
                 // Reset layar setiap kali diklik
                 if (modalCaption) modalCaption.innerText = "";
@@ -757,7 +763,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // B. JIKA YANG DIKLIK ADALAH KARTU 3D BIASA (Bukan Lagu)
                 else if (this.classList.contains('planet-card')) {
                     modalImg.src = this.querySelector('img').src;
-                    modalImg.style.aspectRatio = "3 / 4";
+                    modalImg.style.aspectRatio = this.getAttribute('data-modal-ratio') || "3 / 4";
 
                     const customCaption = this.getAttribute('data-caption');
                     const teksCaption = customCaption ? customCaption : this.querySelector('.planet-caption').innerText;
@@ -773,7 +779,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // D. JIKA YANG DIKLIK ADALAH GALERI CINTA
                 else {
                     modalImg.src = this.src;
-                    modalImg.style.aspectRatio = "9 / 16";
+                    modalImg.style.aspectRatio = "3 / 4";
                 }
 
                 modal.classList.add('show-modal');
@@ -1201,8 +1207,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(() => {
             const cardEl = canvas.parentElement;
-            const cWidth = (cardEl && cardEl.offsetWidth > 0) ? cardEl.offsetWidth : 220;
-            const cHeight = (cardEl && cardEl.offsetHeight > 0) ? cardEl.offsetHeight : Math.round(cWidth * 16 / 9);
+            const cWidth = (cardEl && cardEl.offsetWidth > 0) ? cardEl.offsetWidth : 270;
+            const cHeight = (cardEl && cardEl.offsetHeight > 0) ? cardEl.offsetHeight : Math.round(cWidth * 4 / 3);
 
             canvas.width = cWidth;
             canvas.height = cHeight;
@@ -1656,23 +1662,21 @@ function buatConfetti() {
 // VIDEO CORE MEMORIES (Rasio Aspek Otomatis & Sinkronisasi Audio)
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    const memoryVideo = document.getElementById('memory-video');
-    if (!memoryVideo) return;
+    const memoryVideos = Array.from(document.querySelectorAll('.memory-video'));
+    if (memoryVideos.length === 0) return;
 
-    function syncVideoAspectRatio() {
-        if (memoryVideo.videoWidth > 0 && memoryVideo.videoHeight > 0) {
-            memoryVideo.style.aspectRatio = `${memoryVideo.videoWidth} / ${memoryVideo.videoHeight}`;
-            const card = memoryVideo.closest('.video-memory-card');
+    function syncVideoAspectRatio(video) {
+        if (video.videoWidth > 0 && video.videoHeight > 0) {
+            const ratio = `${video.videoWidth} / ${video.videoHeight}`;
+            const frame = video.closest('.video-frame');
+            if (frame) {
+                frame.style.setProperty('--video-ratio', ratio);
+            }
+            const card = video.closest('.video-memory-card');
             if (card) {
-                card.classList.toggle('is-landscape', memoryVideo.videoWidth > memoryVideo.videoHeight);
+                card.classList.toggle('is-landscape', video.videoWidth > video.videoHeight);
             }
         }
-    }
-
-    if (memoryVideo.readyState >= 1) {
-        syncVideoAspectRatio();
-    } else {
-        memoryVideo.addEventListener('loadedmetadata', syncVideoAspectRatio);
     }
 
     let wasBgMusicPlayingBeforeVideo = false;
@@ -1685,13 +1689,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (iconPause) iconPause.style.display = isPlaying ? 'block' : 'none';
     }
 
-    // Default: audio video selalu mute
-    memoryVideo.muted = true;
-    memoryVideo.defaultMuted = true;
+    // Video "bersuara" = ada minimal satu video yang sedang diputar DAN tidak di-mute
+    function isVideoAudible(video) {
+        return !video.paused && !video.ended && !video.muted && video.volume > 0;
+    }
 
-    // Video "bersuara" = sedang diputar DAN tidak di-mute
-    function isVideoAudible() {
-        return !memoryVideo.paused && !memoryVideo.ended && !memoryVideo.muted && memoryVideo.volume > 0;
+    function isAnyVideoAudible() {
+        return memoryVideos.some(isVideoAudible);
     }
 
     function pauseBgMusicForVideo() {
@@ -1707,12 +1711,12 @@ document.addEventListener('DOMContentLoaded', () => {
             wasBgMusicPlayingBeforeVideo = false;
             bgMusic.play().then(() => {
                 updateMusicIcons(true);
-            }).catch(() => {});
+            }).catch(() => { });
         }
     }
 
     function syncAudioState() {
-        if (isVideoAudible()) {
+        if (isAnyVideoAudible()) {
             pauseBgMusicForVideo();
         } else {
             resumeBgMusicIfNeeded();
@@ -1723,14 +1727,272 @@ document.addEventListener('DOMContentLoaded', () => {
     if (bgMusic) {
         bgMusic.addEventListener('play', () => {
             wasBgMusicPlayingBeforeVideo = false;
-            if (isVideoAudible()) {
-                memoryVideo.muted = true;
-            }
+            memoryVideos.forEach(video => {
+                if (isVideoAudible(video)) {
+                    video.muted = true;
+                }
+            });
         });
     }
 
-    memoryVideo.addEventListener('volumechange', syncAudioState);
-    memoryVideo.addEventListener('play', syncAudioState);
-    memoryVideo.addEventListener('pause', syncAudioState);
-    memoryVideo.addEventListener('ended', syncAudioState);
+    memoryVideos.forEach(video => {
+        if (video.readyState >= 1) {
+            syncVideoAspectRatio(video);
+        } else {
+            video.addEventListener('loadedmetadata', () => syncVideoAspectRatio(video));
+        }
+
+        // Default: autoplay loop dalam kondisi mute agar selalu bisa berputar otomatis
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+
+        // Jika satu video di-unmute, mute video lainnya agar suara tidak bertabrakan
+        video.addEventListener('volumechange', () => {
+            if (!video.muted && video.volume > 0) {
+                memoryVideos.forEach(other => {
+                    if (other !== video && !other.muted) {
+                        other.muted = true;
+                    }
+                });
+            }
+            syncAudioState();
+        });
+
+        video.addEventListener('play', syncAudioState);
+        video.addEventListener('pause', syncAudioState);
+        video.addEventListener('ended', syncAudioState);
+    });
+
+    // Pastikan video otomatis berputar saat masuk tampilan (terutama setelah #main-content dibuka)
+    function tryAutoPlay(video) {
+        if (!video.paused) return;
+        video.play().catch(() => { });
+    }
+
+    if ('IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    tryAutoPlay(video);
+                } else if (!video.paused) {
+                    video.pause();
+                }
+            });
+        }, { threshold: 0.25 });
+
+        memoryVideos.forEach(video => videoObserver.observe(video));
+    } else {
+        memoryVideos.forEach(tryAutoPlay);
+    }
+});
+
+// ==========================================
+// SLIDESHOW OTOMATIS KARTU FAVORITE (Misal: Favorite Hobby)
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const slideshowCards = document.querySelectorAll('.planet-card[data-images]');
+
+    slideshowCards.forEach(card => {
+        const imgEl = card.querySelector('img');
+        const rawList = card.getAttribute('data-images') || '';
+        const images = rawList.split(',').map(s => s.trim()).filter(Boolean);
+
+        if (!imgEl || images.length <= 1) return;
+
+        // Preload semua gambar agar pergantian mulus tanpa jeda
+        images.forEach(src => {
+            const preload = new Image();
+            preload.src = src;
+        });
+
+        let currentIndex = 0;
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % images.length;
+            imgEl.classList.add('is-fading');
+
+            setTimeout(() => {
+                imgEl.src = images[currentIndex];
+                imgEl.classList.remove('is-fading');
+            }, 350);
+        }, 3000);
+    });
+});
+
+// ==========================================
+// INTERACTIVE 3D CAROUSEL (The Little Things)
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const solarSystem = document.querySelector('.solar-system');
+    const orbitTrack = document.querySelector('.orbit-track');
+    const cards = Array.from(document.querySelectorAll('.orbit-track .planet-card'));
+    const prevBtn = document.getElementById('orbit-prev');
+    const nextBtn = document.getElementById('orbit-next');
+    const dotsContainer = document.getElementById('orbit-dots');
+    const modal = document.getElementById('image-modal');
+
+    if (!orbitTrack || cards.length === 0) return;
+
+    let activeIndex = 0;
+    let autoPlayTimer = null;
+    let isPaused = false;
+    const total = cards.length;
+
+    // Buat dot indikator
+    const dots = [];
+    if (dotsContainer) {
+        dotsContainer.innerHTML = '';
+        cards.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'orbit-dot';
+            dot.setAttribute('aria-label', `Lihat kartu ${idx + 1}`);
+            dot.addEventListener('click', () => {
+                goTo(idx);
+                restartAutoPlay();
+            });
+            dotsContainer.appendChild(dot);
+            dots.push(dot);
+        });
+    }
+
+    function updateCarousel() {
+        cards.forEach((card, idx) => {
+            card.classList.remove('is-active', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next');
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+
+            const diff = (idx - activeIndex + total) % total;
+            if (diff === 0) {
+                card.classList.add('is-active');
+            } else if (diff === 1) {
+                card.classList.add('is-next');
+            } else if (diff === total - 1) {
+                card.classList.add('is-prev');
+            } else if (diff === 2) {
+                card.classList.add('is-far-next');
+            } else if (diff === total - 2) {
+                card.classList.add('is-far-prev');
+            }
+        });
+
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('is-active', idx === activeIndex);
+        });
+    }
+
+    function goTo(index) {
+        activeIndex = (index + total) % total;
+        updateCarousel();
+    }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+        autoPlayTimer = setInterval(() => {
+            const isModalOpen = modal && modal.classList.contains('show-modal');
+            if (!isPaused && !isModalOpen) {
+                goTo(activeIndex + 1);
+            }
+        }, 3500);
+    }
+
+    function stopAutoPlay() {
+        if (autoPlayTimer) {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = null;
+        }
+    }
+
+    function restartAutoPlay() {
+        startAutoPlay();
+    }
+
+    // Klik kartu di samping untuk menggesernya ke tengah
+    cards.forEach((card, idx) => {
+        card.addEventListener('click', () => {
+            if (orbitTrack.dataset.justDragged === 'true') return;
+            if (idx !== activeIndex) {
+                goTo(idx);
+                restartAutoPlay();
+            }
+        });
+
+        // Efek 3D tilt halus mengikuti kursor pada kartu aktif (desktop)
+        card.addEventListener('mousemove', (e) => {
+            if (!card.classList.contains('is-active')) return;
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.setProperty('--tilt-y', `${(x * 12).toFixed(2)}deg`);
+            card.style.setProperty('--tilt-x', `${(-y * 12).toFixed(2)}deg`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+        });
+    });
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            goTo(activeIndex - 1);
+            restartAutoPlay();
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            goTo(activeIndex + 1);
+            restartAutoPlay();
+        });
+    }
+
+    // Pause autoplay saat hover / sentuh
+    if (solarSystem) {
+        solarSystem.addEventListener('mouseenter', () => { isPaused = true; });
+        solarSystem.addEventListener('mouseleave', () => { isPaused = false; });
+    }
+
+    // Dukungan swipe (HP) & drag (desktop)
+    let startX = 0;
+    let isDragging = false;
+
+    function handleStart(clientX) {
+        startX = clientX;
+        isDragging = true;
+        isPaused = true;
+        orbitTrack.dataset.justDragged = 'false';
+    }
+
+    function handleEnd(clientX) {
+        if (!isDragging) return;
+        isDragging = false;
+        isPaused = false;
+
+        const deltaX = clientX - startX;
+        if (Math.abs(deltaX) > 40) {
+            orbitTrack.dataset.justDragged = 'true';
+            if (deltaX < 0) {
+                goTo(activeIndex + 1);
+            } else {
+                goTo(activeIndex - 1);
+            }
+            restartAutoPlay();
+            setTimeout(() => {
+                orbitTrack.dataset.justDragged = 'false';
+            }, 120);
+        }
+    }
+
+    orbitTrack.addEventListener('touchstart', (e) => handleStart(e.touches[0].clientX), { passive: true });
+    orbitTrack.addEventListener('touchend', (e) => handleEnd(e.changedTouches[0].clientX), { passive: true });
+    orbitTrack.addEventListener('mousedown', (e) => handleStart(e.clientX));
+    window.addEventListener('mouseup', (e) => {
+        if (isDragging) handleEnd(e.clientX);
+    });
+
+    updateCarousel();
+    startAutoPlay();
 });
